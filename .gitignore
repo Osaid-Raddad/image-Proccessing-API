@@ -1,0 +1,7 @@
+node_modules/
+dist/
+assets/thumb/*
+!assets/thumb/.gitkeep
+*.log
+.DS_Store
+.env
