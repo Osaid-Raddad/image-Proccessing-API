@@ -95,6 +95,28 @@ describe('Image Processing Utility Tests', () => {
       expect(result.isValid).toBe(false);
       expect(result.error).toContain('exceed');
     });
+
+    it('should return invalid for non-jpg filename', () => {
+      const options: ImageProcessingOptions = {
+        filename: 'test.png',
+        width: 200,
+        height: 200,
+      };
+      const result = validateImageParams(options);
+      expect(result.isValid).toBe(false);
+      expect(result.error).toContain('JPG');
+    });
+
+    it('should return invalid for path traversal filename', () => {
+      const options: ImageProcessingOptions = {
+        filename: '../secret.jpg',
+        width: 200,
+        height: 200,
+      };
+      const result = validateImageParams(options);
+      expect(result.isValid).toBe(false);
+      expect(result.error).toContain('Invalid filename path');
+    });
   });
 
   describe('generateOutputFilename', () => {

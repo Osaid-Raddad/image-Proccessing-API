@@ -26,9 +26,28 @@ imagesRouter.get('/', async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Convert width and height to numbers
-    const widthNum = parseInt(width as string, 10);
-    const heightNum = parseInt(height as string, 10);
+    if (Array.isArray(filename) || Array.isArray(width) || Array.isArray(height)) {
+      res.status(400).json({
+        error: 'filename, width, and height must be single values',
+      });
+      return;
+    }
+
+    const widthStr = String(width).trim();
+    const heightStr = String(height).trim();
+
+    // Reject values like 500f, 1.5, or abc before converting.
+    const integerPattern = /^\d+$/;
+    if (!integerPattern.test(widthStr) || !integerPattern.test(heightStr)) {
+      res.status(400).json({
+        error: 'Width and height must be valid numbers',
+      });
+      return;
+    }
+
+    // Convert width and height to numbers after strict validation
+    const widthNum = Number(widthStr);
+    const heightNum = Number(heightStr);
 
     // Process the image
     const result = await resizeImage({

@@ -116,13 +116,13 @@ Server is running on http://localhost:3000
 ```
 
 ### `npm test`
-Runs all test suites (29 specs total).
+Runs all test suites (33 specs total).
 ```bash
 npm test
 ```
 **Expected Output**: 
 ```
-29 specs, 0 failures
+33 specs, 0 failures
 ```
 
 ### `npm run lint`
@@ -169,9 +169,9 @@ npm run format
 ```bash
 npm test
 ```
-**Expected**: All 29 specs should pass:
-- 16 unit tests for image processing utilities
-- 13 integration tests for API endpoints
+**Expected**: All 33 specs should pass:
+- 18 unit tests for image processing utilities
+- 15 integration tests for API endpoints
 
 ### Step 6: Start the Server
 ```bash
@@ -324,7 +324,7 @@ npm test
 **Expected Output**:
 ```
 Started
-29 specs, 0 failures
+33 specs, 0 failures
 ```
 
 ## API Documentation

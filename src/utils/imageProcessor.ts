@@ -39,6 +39,14 @@ export function validateImageParams(options: ImageProcessingOptions): {
     return { isValid: false, error: 'Filename is required' };
   }
 
+  if (!/\.jpe?g$/i.test(filename)) {
+    return { isValid: false, error: 'Filename must be a JPG image' };
+  }
+
+  if (filename.includes('..') || filename.includes('/') || filename.includes('\\')) {
+    return { isValid: false, error: 'Invalid filename path' };
+  }
+
   if (isNaN(width) || isNaN(height)) {
     return { isValid: false, error: 'Width and height must be valid numbers' };
   }
@@ -101,6 +109,7 @@ export async function resizeImage(
     'thumb',
     outputFilename
   );
+  const outputDir = path.dirname(outputPath);
 
   try {
     // Check if input file exists
@@ -117,6 +126,9 @@ export async function resizeImage(
     if (outputExists) {
       return { success: true, outputPath };
     }
+
+    // Ensure cache directory exists for environments where assets/thumb is missing.
+    await fs.mkdir(outputDir, { recursive: true });
 
     // Resize the image
     await sharp(inputPath)

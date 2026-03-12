@@ -166,6 +166,23 @@ describe('API Endpoint Tests', () => {
         .get('/api/images')
         .query({ filename: 'test.jpg', width: 'abc', height: 200 });
       expect(response.status).toBe(400);
+      expect(response.body.error).toContain('valid numbers');
+    });
+
+    it('should return 400 for malformed numeric width', async () => {
+      const response = await request(app)
+        .get('/api/images')
+        .query({ filename: 'test.jpg', width: '500f', height: 200 });
+      expect(response.status).toBe(400);
+      expect(response.body.error).toContain('valid numbers');
+    });
+
+    it('should return 400 for non-jpg filename', async () => {
+      const response = await request(app)
+        .get('/api/images')
+        .query({ filename: 'test.png', width: 200, height: 200 });
+      expect(response.status).toBe(400);
+      expect(response.body.error).toContain('JPG');
     });
 
     it('should return 400 for dimensions exceeding limit', async () => {
